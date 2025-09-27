@@ -1,0 +1,144 @@
+:root {
+    --width: 50px;
+    --height: 50px;
+}
+body, html {
+    padding: 0;
+    margin: 0;
+}
+div {
+    padding: 0;
+    margin: 0;
+}
+.knob-marker {
+    top: 50%;
+    position: absolute;
+    background-color: white;
+    width: 75%;
+    height: calc(var(--height) / 40);
+    left: 14%;
+}
+.knob-number {
+    position: absolute;
+    width: var(--width);
+    height: var(--height);
+    color: white;
+    font-weight: bold;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: calc(var(--height) / 14);
+    margin: calc(var(--height) / 40);
+}
+.knob-container 
+{
+    width: var(--width);
+    height: var(--height);
+    margin: 20vh auto;
+}
+    .knob-a {
+        width: var(--width);
+        height: var(--height);
+        position: relative;
+        background-color: black;
+    }
+        .knob-n1 {
+            position: absolute;
+            /* top: -25px; */
+            top: calc(var(--height) / -8);
+            left: 47%;
+            /* width: 40px; */
+            width: calc(var(--height) / 5);
+            /* margin-top: 30px; */
+            margin-top: calc(var(--height) / 6.5);
+        }
+        .knob-n2 {
+            position: absolute;
+            top: 0;
+            right: 0;
+            /* width: 40px; */
+            width: calc(var(--height) / 5);
+            /* margin-top: 30px; */
+            margin-top: calc(var(--height) / 6.5);
+        }
+        .knob-n3 {
+            position: absolute;
+            top: 66%;
+            right: 0;
+            /* width: 40px; */
+            width: calc(var(--height) / 5);
+            /* margin-top: 30px; */
+            margin-top: calc(var(--height) / 6.5);
+        }
+        .knob-n4 {
+            position: absolute;
+            top: 66%;
+            /* left: 23px; */
+            left: calc(var(--height) / 9);
+            /* width: 40px; */
+            width: calc(var(--height) / 5);
+            /* margin-top: 30px; */
+            margin-top: calc(var(--height) / 6.5);
+        }
+        .knob-n5 {
+            position: absolute;
+            /* left: 22px; */
+            left: calc(var(--height) / 9.09);
+            right: 0;
+            /* width: 40px; */
+            width: calc(var(--height) / 5);
+            /* margin-top: 30px; */
+            margin-top: calc(var(--height) / 6.5);
+        }
+        .knob-m1 {
+            rotate: 0deg;
+        }
+        .knob-m2 {
+            rotate: 45deg;
+        }
+        .knob-m3 {
+            rotate: 135deg;
+        }
+        .knob-m4 {
+            rotate: 90deg;
+        }
+        .knob-b {
+            position: absolute;
+            /* border: solid 6px white; */
+            border: solid 2px white;
+            width: 70%;
+            border-radius: 50%;
+            height: 70%;
+            margin: 27px;
+            margin: calc(var(--height) / 7.4);
+        }
+            .knob-c {
+                width: 80%;
+                height: 80%;
+                background: linear-gradient(297deg, 
+                    rgba(0, 0, 0, 1) 0%, 
+                    rgba(28, 28, 28, 1) 35%,
+                    rgba(201, 201, 201, 1) 100%);
+                border-radius: 50%;
+                margin: 9%;
+                /* box-shadow: 13px 15px 9px; */
+                box-shadow: calc(var(--height) / 10) calc(var(--height) / 12) 9px;
+            }
+                .knob-d {
+                    position: absolute;
+                    border-radius: 50%;
+                    background-color: white;
+                    width: 50%;
+                    height: 50%;
+                    margin: 16%;
+                }
+                    .knob-e {
+                        position: absolute;
+                        background-color: black;
+                        width: 55%;
+                        /* height: 10px; */
+                        height: calc(var(--height) / 20);
+                        right: 0;
+                        top: 40%;
+                    }
+            
+        
+
