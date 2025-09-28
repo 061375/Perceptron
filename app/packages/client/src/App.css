@@ -1,42 +1,473 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+:root {
+  --toggleWidth: 80px;
+  --toggleHeight: 80px;
+  --nutSize: 25px;
+  --lightHeight: 50px;
+}
+body, html {
+    padding: 0;
+    margin: 0;
+}
+div {
+    padding: 0;
+    margin: 0;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+
+/*
+
+FLEX  --->
+
+*/
+.flex {
+  display: flex;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+.c1 {
+  flex: 1;
 }
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.c2 {
+  flex: 2;
+}
+.c3 {
+  flex: 3;
+}
+.c4 {
+  flex: 4;
+}
+.c5 {
+  flex: 5;
+}
+.c6 {
+  flex: 6;
+}
+.c7 {
+  flex: 7;
+}
+.c8 {
+  flex: 8;
+}
+.c9 {
+  flex: 9;
+}
+.c10 {
+  flex: 10;
+}
+/*
+
+<--- FLEX
+
+*/
+
+/*
+
+SWITCH  --->
+
+*/
+
+.switches .c1 {
+    padding: 10px;;
+}
+.switch {
+    width: 100%;
+    min-width: 50px;
+}
+.black-bg {
+  background-color: #000;
+}
+/*
+
+<--- SWITCH
+
+*/
+
+
+/*
+
+KNOB  --->
+
+*/
+.knob-marker {
+    top: 50%;
+    position: absolute;
+    background-color: white;
+    width: 75%;
+    height: calc(var(--toggleHeight) / 40);
+    left: 14%;
+}
+.knob-number {
+    position: absolute;
+    width: var(--toggleWidth);
+    height: var(--toggleHeight);
+    color: white;
+    font-weight: bold;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: calc(var(--toggleHeight) / 14);
+    margin: calc(var(--toggleHeight) / 40);
+}
+.knob-container 
+{
+    width: var(--toggleWidth);
+    height: var(--toggleHeight);
+    margin: 20vh auto;
+}
+    .knob-a {
+        width: var(--toggleWidth);
+        height: var(--toggleHeight);
+        position: relative;
+        /* background-color: black; */
+    }
+        .knob-n1 {
+            position: absolute;
+            /* top: -25px; */
+            top: calc(var(--toggleHeight) / -8);
+            left: 47%;
+            /* width: 40px; */
+            width: calc(var(--toggleHeight) / 5);
+            /* margin-top: 30px; */
+            margin-top: calc(var(--toggleHeight) / 6.5);
+        }
+        .knob-n2 {
+            position: absolute;
+            top: 0;
+            right: 0;
+            /* width: 40px; */
+            width: calc(var(--toggleHeight) / 5);
+            /* margin-top: 30px; */
+            margin-top: calc(var(--toggleHeight) / 6.5);
+        }
+        .knob-n3 {
+            position: absolute;
+            top: 66%;
+            right: 0;
+            /* width: 40px; */
+            width: calc(var(--toggleHeight) / 5);
+            /* margin-top: 30px; */
+            margin-top: calc(var(--toggleHeight) / 6.5);
+        }
+        .knob-n4 {
+            position: absolute;
+            top: 66%;
+            /* left: 23px; */
+            left: calc(var(--toggleHeight) / 9);
+            /* width: 40px; */
+            width: calc(var(--toggleHeight) / 5);
+            /* margin-top: 30px; */
+            margin-top: calc(var(--toggleHeight) / 6.5);
+        }
+        .knob-n5 {
+            position: absolute;
+            /* left: 22px; */
+            left: calc(var(--toggleHeight) / 9.09);
+            right: 0;
+            /* width: 40px; */
+            width: calc(var(--toggleHeight) / 5);
+            /* margin-top: 30px; */
+            margin-top: calc(var(--toggleHeight) / 6.5);
+        }
+        .knob-m1 {
+            rotate: 0deg;
+        }
+        .knob-m2 {
+            rotate: 45deg;
+        }
+        .knob-m3 {
+            rotate: 135deg;
+        }
+        .knob-m4 {
+            rotate: 90deg;
+        }
+        .knob-b {
+            position: absolute;
+            border: solid 2px white;
+            width: 70%;
+            border-radius: 50%;
+            height: 70%;
+            margin: 27px;
+            margin: calc(var(--toggleHeight) / 7.4);
+        }
+            .knob-c {
+                width: 80%;
+                height: 80%;
+                background: linear-gradient(297deg, 
+                    rgba(0, 0, 0, 1) 0%, 
+                    rgba(28, 28, 28, 1) 35%,
+                    rgba(201, 201, 201, 1) 100%);
+                border-radius: 50%;
+                margin: 9%;
+                /* box-shadow: 13px 15px 9px; */
+                box-shadow: calc(var(--toggleHeight) / 10) calc(var(--toggleHeight) / 12) 9px;
+            }
+                .knob-d {
+                    position: absolute;
+                    border-radius: 50%;
+                    background-color: white;
+                    width: 50%;
+                    height: 50%;
+                    margin: 16%;
+                }
+                    .knob-e {
+                        position: absolute;
+                        background-color: black;
+                        width: 55%;
+                        /* height: 10px; */
+                        height: calc(var(--toggleHeight) / 20);
+                        right: 0;
+                        top: 40%;
+                    }
+/*
+
+<--- KNOB
+
+*/
+
+
+/*
+
+MULTIMETER  --->
+
+*/
+#meter-box {
+    background-color: black;
+    border-radius: 15px;
+    width: 400px;
+    height: 400px;
+    position: relative;
+}
+    #meter-box-inner-top, 
+    #meter-box-inner-bottom {
+        background: #000000;
+        background: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(20, 20, 20, 1) 11%, rgb(59 59 59) 13%, rgba(0, 0, 0, 1) 15%, rgb(65 65 65) 16%, rgba(0, 0, 0, 1) 21%, rgba(0, 0, 0, 1) 43%, rgb(26 26 26) 44%, rgba(0, 0, 0, 1) 46%, rgba(30, 30, 30, 1) 50%, rgba(117, 117, 117, 1) 52%, rgba(13, 13, 13, 1) 53%, rgba(0, 0, 0, 1) 57%, rgba(84, 83, 83, 1) 59%, rgba(5, 5, 5, 1) 60%, rgba(4, 4, 4, 1) 64%, rgba(138, 138, 138, 1) 65%, rgba(0, 0, 0, 1) 66%, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 1) 88%, rgba(48, 48, 48, 1) 90%, rgba(0, 0, 0, 1) 92%, rgba(0, 0, 0, 1) 94%, rgba(97, 97, 97, 1) 95%, rgba(0, 0, 0, 1) 97%, rgba(0, 0, 0, 1) 100%);
+        width: 95%;
+        height: 95%;
+        border-radius: 15px;
+        position: absolute;
+        left: 10px;
+        /* opacity: 0.3; */
+        box-shadow: 0px -11px 20px;
+    }
+    #meter-box-inner-top {
+        height: 220px;
+        top: 10px;
+    } 
+    #meter-box-inner-bottom {
+        height: 144px;
+        top: 242px;
+        z-index: 2;
+    }
+        #meter-box-flare {
+            z-index: 9999999;
+            position: absolute;
+            border-radius: 50%;
+            box-shadow: -10px -4px 30px #ffffff5c;
+            left: 10px;
+            top: 9px;
+            width: 14px;
+            height: 23px;
+            background: #000000;
+            background: linear-gradient(299deg, rgb(0 0 0 / 11%) 50%, rgb(133 133 133) 80%);
+        }
+        #meter-box-button {
+            z-index: 9999999;
+            position: absolute;
+            border-radius: 50%;
+            box-shadow: 0px 0px 20px #ffffff5c;
+            left: 47%;
+            top: 77%;
+            width: 30px;
+            height: 30px;
+            background: #000000;
+            background: linear-gradient(299deg, rgba(0, 0, 0, 1) 50%, rgb(133 133 133) 80%);
+        }
+.meter-quarter-circle {
+    position: absolute;
+    background-color: #e6d1b8;
+    width: 200px;
+    height: 200px;
+    rotate: 135deg;
+    border-bottom-left-radius: 200px;
+    border-left: solid black;
+    left: 64px;
+    top: -66px;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+#meter-screen {
+    background-color: #e6d1b8;
+    position: absolute;
+    width: 328px;
+    height: 120px;
+    left: 10%;
+    top: 31%;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: inset 0px -9px 9px #000;
 }
+    #meter-screen-top-round {
+        background-color: #e6d1b8;
+        position: absolute;
+        width: 328px;
+        height: 140px;
+        left: 0%;
+        top: -76px;
+        border-radius: 50%;
+        box-shadow: inset 0px 14px 9px #000;
+    }
+    #meter-screen-title {
+        text-transform: uppercase;
+        position: absolute;
+        color: #000;
+        z-index: 2;
+        left: 100px;
+        top: 50px;
+    }
+    .meter-screen-number {
+        position: absolute;
+        z-index: 2;
+        color: #000;
+    }
+    #meter-screen-number-1 {
+        left: 3px;
+        top: 40px;
+    }
+    #meter-screen-number-2 {
+        left: 60px;
+        top: -34px;
+    }
+    #meter-screen-number-3 {
+        left: 162px;
+        top: -55px;
+    }
+    #meter-screen-number-4 {
+        left: 256px;
+        top: -34px;
+    }
+    #meter-screen-number-5 {
+        right: 3px;
+        top: 40px;
+    }
+    #meter-screen-bottom-square {
+        position: relative;
+    }
+        #meter-screen-needle-container {
+            position: absolute;
+            width: 328px;
+            height: 328px;
+            /* border: solid 1px; */
+            /* top: 100%; */
+            rotate: 119deg;
+        }
+            #meter-screen-needle {
+                width: 50%;
+                height: 3px;
+                background-color: #000;
+                position: absolute;
+                top: 50%;
+            }
+                #meter-screen-needle-tip {
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 50%;
+                    background-color: #000;
+                    position: relative;
+                    top: -3px;
+                    left: -6px;
+                }
+                    #meter-screen-needle-tip-2 {
+                        width: 0;
+                        height: 0;
+                        border-top: 5px solid transparent;
+                        border-bottom: 5px solid transparent;
+                        border-right: 20px solid #000000;
+                        position: relative;
+                        top: 0px;
+                        left: -16px;
+                    }
+/*
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+<--- MULTIMETER
+
+*/
+
+/*
+
+NUT --->
+
+*/
+.nut-container {
+    position: relative;
+    width: var(--nutSize);
+    height: var(--nutSize);
+    margin: 17px 10px 5px 6px;
 }
+    .nut {
+        position: absolute;
+        background-color: aliceblue;
+        height: calc(var(--nutSize) / 1.72);
+        width: 100%;
+    }
+        .nut.na {
+            rotate: 330deg;
+            border-left: solid 1px #cdc6e5;
+            border-right: solid 1px #fbfbfb;
+        }
+        .nut.nb {
+            rotate: 30deg;
+            border-left: solid 1px #ffffff;
+            border-right: solid 4px #4b4b4b;
+            box-shadow: inset 4px 9px 10px #c4c2eb;
+        }
+        .nut.nc {
+            rotate: 90deg;
+            border-left: solid 1px #ffffff;
+            border-right: solid 5px #4b4b4b;
+            box-shadow: inset 4px 0px 10px #c4c2eb;
+        }
+        .nut-circle {
+            position: absolute;
+            width: calc(var(--nutSize) / 2);
+            height: calc(var(--nutSize) / 2);
+            border-radius: 50%;
+            border: solid 1px #ccc;
+            left: 25%;
+            box-shadow: 
+                calc(var(--nutSize) / 7.14) 
+                calc(var(--nutSize) / 6.25) 
+                calc(var(--nutSize) / 7.14);
+            z-index: 2;
+        }
+/*
 
-.card {
-  padding: 2em;
+<--- NUT
+
+*/
+
+.light-container {
+    position: relative;
+    width: var(--lightHeight);
+    height: calc(var(--lightHeight) / 5);
 }
-
-.read-the-docs {
-  color: #888;
+.light-container .c1 {
+    border-radius: 50px;
+    height: calc(var(--lightHeight) / 8);
+}
+.light-container.on .c1 {
+    border: solid 5px #fff;
+}
+.light-container.off .c1 {
+    border: solid 5px #ccc;
+}
+.light {
+    position: absolute;
+    left: calc(var(--lightHeight) / 4);
+    top: calc(var(--lightHeight) / 4);
+    width: calc(var(--lightHeight) / 2);
+    height: calc(var(--lightHeight) / 2);
+    border-radius: 50%;
+}
+.light.off {
+    background-image: radial-gradient(ellipse at 75% 25%, #94fc25, #b91e1b);
+    box-shadow: 0px 0px 25px #000;
+}
+.light.on {
+    background-image: radial-gradient(ellipse at 75% 25%, #ffffff, #93ff06);
+    box-shadow: 0px 0px 25px #ffffff;
 }

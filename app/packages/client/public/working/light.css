@@ -1,0 +1,84 @@
+:root {
+    --lightHeight: 125px;
+}
+body, html {
+    padding: 0;
+    margin: 0;
+    background: #ccc;
+}
+.flex {
+  display: flex;
+}
+.c1 {
+  flex: 1;
+}
+.c2 {
+  flex: 2;
+}
+.c3 {
+  flex: 3;
+}
+.c4 {
+  flex: 4;
+}
+.c5 {
+  flex: 5;
+}
+.c6 {
+  flex: 6;
+}
+.c7 {
+  flex: 7;
+}
+.c8 {
+  flex: 8;
+}
+.c9 {
+  flex: 9;
+}
+.c10 {
+  flex: 10;
+}
+div {
+    padding: 0;
+    margin: 0;
+}
+#container 
+{
+    width: var(--lightHeight);
+    height: var(--lightHeight);
+    
+    margin: 20vh auto;
+    background-color: #000;
+}
+.light-container {
+    position: relative;
+    width: var(--lightHeight);
+    height: calc(var(--lightHeight) / 5);
+}
+.light-container .c1 {
+    border-radius: 50px;
+    height: calc(var(--lightHeight) / 8);
+}
+.light-container.on .c1 {
+    border: solid 5px #fff;
+}
+.light-container.off .c1 {
+    border: solid 5px #ccc;
+}
+.light {
+    position: absolute;
+    left: calc(var(--lightHeight) / 4);
+    top: calc(var(--lightHeight) / 4);
+    width: calc(var(--lightHeight) / 2);
+    height: calc(var(--lightHeight) / 2);
+    border-radius: 50%;
+}
+.light.off {
+    background-image: radial-gradient(ellipse at 75% 25%, #94fc25, #b91e1b);
+    box-shadow: 0px 0px 25px #000;
+}
+.light.on {
+    background-image: radial-gradient(ellipse at 75% 25%, #ffffff, #93ff06);
+    box-shadow: 0px 0px 25px #ffffff;
+}

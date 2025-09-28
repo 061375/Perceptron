@@ -1,0 +1,64 @@
+:root {
+    --nutHeight: 25px;
+}
+body, html {
+    padding: 0;
+    margin: 0;
+    background: #ccc;
+}
+div {
+    padding: 0;
+    margin: 0;
+}
+#container 
+{
+    width: var(--nutHeight);
+    height: var(--nutHeight);
+    
+    margin: 20vh auto;
+}
+.nut-container {
+    position: relative;
+    width: var(--nutWidth);
+    height: var(--nutHeight);
+}
+    .nut {
+        position: absolute;
+        background-color: aliceblue;
+        /* height: 29px; */
+        height: calc(var(--nutHeight) / 1.72);
+        width: 100%;
+    }
+        .nut.na {
+            rotate: 330deg;
+            border-left: solid 1px #cdc6e5;
+            border-right: solid 1px #fbfbfb;
+        }
+        .nut.nb {
+            rotate: 30deg;
+            border-left: solid 1px #ffffff;
+            border-right: solid 4px #4b4b4b;
+            box-shadow: inset 4px 9px 10px #c4c2eb;
+        }
+        .nut.nc {
+            rotate: 90deg;
+            border-left: solid 1px #ffffff;
+            border-right: solid 5px #4b4b4b;
+            box-shadow: inset 4px 0px 10px #c4c2eb;
+        }
+        .nut-circle {
+            position: absolute;
+            /* width: 25px;
+            height: 25px; */
+            width: calc(var(--nutHeight) / 2);
+            height: calc(var(--nutHeight) / 2);
+            border-radius: 50%;
+            border: solid 1px #ccc;
+            left: 25%;
+            /* box-shadow: 7px 8px 7px; */
+            box-shadow: 
+                calc(var(--nutHeight) / 7.14) 
+                calc(var(--nutHeight) / 6.25) 
+                calc(var(--nutHeight) / 7.14);
+            z-index: 2;
+        }
