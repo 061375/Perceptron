@@ -9,7 +9,7 @@ type ToggleBoardProps = {
 
 const ToggleBoard = ({ bgpos, colors = { start: "#e6d1b8", end: "black" } }: ToggleBoardProps) => {
   return (
-    <div
+    <div id="toggle-board"
       style={{
         backgroundImage: radialGradient(bgpos.x, bgpos.y, colors.start, colors.end),
       }}

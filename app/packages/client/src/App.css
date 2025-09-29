@@ -7,6 +7,8 @@
 body, html {
     padding: 0;
     margin: 0;
+    background-image: url('/src/assets/images/brown-wood-textured-background-with-design-space_53876-160425.jpg');
+    background-size: cover;
 }
 div {
     padding: 0;
@@ -58,6 +60,45 @@ FLEX  --->
 
 */
 
+#lens-flare {
+    position: absolute;
+    left: 40vw;
+    top: -200px;
+    background: radial-gradient(circle, rgb(222 195 172 / 60%) 1%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0) 100%);
+    width: 800px;
+    height: 575px;
+}
+
+#base-board {
+    width: 90%;
+    margin: 10vh auto;
+    height: 45vh;
+    background: #dec3ac;
+    padding: 100px 0;
+    box-shadow: 0px 30px 50px;
+}
+#toggle-board {
+    min-width: 380px;
+    position: relative;
+    left: -10px;
+    box-shadow: -10px 15px 30px;
+}
+#light-board {
+    box-shadow: 0px 15px 30px;
+}
+#knob-board {
+    min-width: 400px;
+    box-shadow: 0px 15px 30px;
+}
+#meter-box {
+    background-color: black;
+    border-radius: 15px;
+    width: 400px;
+    height: 400px;
+    position: relative;
+    box-shadow: 0px 15px 30px;
+}
+
 /*
 
 SWITCH  --->
@@ -72,7 +113,7 @@ SWITCH  --->
     min-width: 50px;
 }
 .black-bg {
-  background-color: #000;
+    background-color: #000;
 }
 /*
 
@@ -226,13 +267,6 @@ KNOB  --->
 MULTIMETER  --->
 
 */
-#meter-box {
-    background-color: black;
-    border-radius: 15px;
-    width: 400px;
-    height: 400px;
-    position: relative;
-}
     #meter-box-inner-top, 
     #meter-box-inner-bottom {
         background: #000000;
@@ -242,7 +276,6 @@ MULTIMETER  --->
         border-radius: 15px;
         position: absolute;
         left: 10px;
-        /* opacity: 0.3; */
         box-shadow: 0px -11px 20px;
     }
     #meter-box-inner-top {
@@ -351,8 +384,6 @@ MULTIMETER  --->
             position: absolute;
             width: 328px;
             height: 328px;
-            /* border: solid 1px; */
-            /* top: 100%; */
             rotate: 119deg;
         }
             #meter-screen-needle {
@@ -442,18 +473,16 @@ NUT --->
 
 .light-container {
     position: relative;
-    width: var(--lightHeight);
-    height: calc(var(--lightHeight) / 5);
+    background-color: #000;
 }
 .light-container .c1 {
-    border-radius: 50px;
-    height: calc(var(--lightHeight) / 8);
+    border-radius: 50%;
 }
 .light-container.on .c1 {
-    border: solid 5px #fff;
+    border: solid calc(var(--lightHeight) / 10) #afafaf;
 }
 .light-container.off .c1 {
-    border: solid 5px #ccc;
+    border: solid calc(var(--lightHeight) / 10) #afafaf;
 }
 .light {
     position: absolute;

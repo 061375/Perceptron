@@ -8,24 +8,28 @@ import ToggleBoard from './components/ui/toggleboard'
 function App() {
 
   return (
-    <div className="flex">
-      <div className="c1">
-        <ToggleBoard bgpos={{ x: 3000, y: -200 }} />
+    <>
+      <div id="lens-flare"></div>
+      <div id="base-board">
+        <div className="flex">
+          <div className="c1">
+            <ToggleBoard bgpos={{ x: 3000, y: -200 }} />
+          </div>
+          <div className="c1"></div>
+          <div className="c1">
+            <LightBoard />
+          </div>
+          <div className="c1"></div>
+          <div className="c1">
+            <KnobBoard bgpos={{ x: 155, y: -200 }} />
+          </div>
+          <div className="c1"></div>
+          <div className="c1">
+            <Meter />
+          </div>
+        </div>
       </div>
-      <div className="c1"></div>
-      <div className="c1">
-        <LightBoard />
-      </div>
-      <div className="c1"></div>
-      <div className="c1">
-        <KnobBoard bgpos={{ x: 155, y: -200 }} />
-      </div>
-      <div className="c1"></div>
-      <div className="c1">
-        <Meter />
-      </div>
-    </div>
-    
+    </>
   )
 }
 

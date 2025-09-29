@@ -30,7 +30,7 @@ const Knobs = () => {
         </div>
         <div className="flex">
             <div className="c6"></div>
-            <Knob id={1}/>
+            <Knob id={1} isBias={true} />
             <div className="c6"></div>
         </div>
         </div>

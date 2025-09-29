@@ -18,7 +18,7 @@ type KnobBoardProps = {
 
 const KnobBoard = ({ bgpos, colors = { start: "#e6d1b8", end: "black" } }: KnobBoardProps) => {
   return (
-    <div
+    <div id="knob-board"
       style={{
         backgroundImage: radialGradient(bgpos.x, bgpos.y, colors.start, colors.end),
       }}
