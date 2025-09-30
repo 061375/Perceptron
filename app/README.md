@@ -9,9 +9,18 @@ I wanted to build this in React and to build the assets using CSS where possible
 
 The switches and knobs will be stored in a SQLlite database.
 
+I like to try to build these things on my own without any tutorials typically. 
+I would rather try to reverse engineer it based on abstract explainations.
+I did this with a K-nearest algorithm several years ago: [K-Nearest]
+In this case I decided to build this: [ChatGPT is made from ...]
+
+
 # References
-- https://www.youtube.com/watch?v=l-9ALe3U-Fg
-- https://en.wikipedia.org/wiki/Multilayer_perceptron
+- [ChatGPT is made from ...](https://www.youtube.com/watch?v=l-9ALe3U-Fg)
+- [The Coding Train 10.x](https://www.youtube.com/watch?v=ntKn5TPHHAk)
+- [WIKI - Multilayer perceptron](https://en.wikipedia.org/wiki/Multilayer_perceptron)
+- [K-Nearest](https://wesmantooth.jeremyheminger.com/examples/knearest.php)
+
 
 # Dependancies
 - Vite React : Typescript

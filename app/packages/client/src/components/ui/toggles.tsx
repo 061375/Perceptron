@@ -5,28 +5,28 @@ const Toggles = () => {
         <div className="c1"></div>
         <div className="c1 switches">
         <div className="flex">
-            <Toggle  />
-            <Toggle  />
-            <Toggle  />
-            <Toggle  />
+            <Toggle on={false} />
+            <Toggle on={true} />
+            <Toggle on={true} />
+            <Toggle on={true} />
         </div>
         <div className="flex">
-            <Toggle  />
-            <Toggle  />
-            <Toggle  />
-            <Toggle  />
+            <Toggle on={false} />
+            <Toggle on={false} />
+            <Toggle on={true} />
+            <Toggle on={false} />
         </div>
         <div className="flex">
-            <Toggle  />
-            <Toggle  />
-            <Toggle  />
-            <Toggle  />
+            <Toggle on={false} />
+            <Toggle on={false} />
+            <Toggle on={true} />
+            <Toggle on={false} />
         </div>
         <div className="flex">
-            <Toggle  />
-            <Toggle  />
-            <Toggle  />
-            <Toggle  />
+            <Toggle on={false} />
+            <Toggle on={false} />
+            <Toggle on={true} />
+            <Toggle on={false} />
         </div>
         </div>
         <div className="c1"></div>
