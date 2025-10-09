@@ -1,5 +1,5 @@
 import axios from "axios";
-import { type SwitchItem } from "../../../../models/models-main.ts";
+import { type SwitchItem, type KnobItem } from "../../../../models/models-main.ts";
 const api = axios.create({
   baseURL: '',
   withCredentials: false,
@@ -14,6 +14,16 @@ export const Get = {
     Switch(Id:number) {
         return api.get<boolean>
             (`/api/get/${Id}/switch`)
+                .then((res)=> res.data);     
+    },
+    Knobs() {
+        return api.get<KnobItem[]>
+            (`/api/get/knobs`)
+                .then((res)=> res.data); 
+    },
+    Knob(Id:number) {
+        return api.get<boolean>
+            (`/api/get/${Id}/knob`)
                 .then((res)=> res.data);     
     }
 }

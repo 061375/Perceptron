@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Set } from "../api/api-set";
+import { Store, useSwitch } from "../../utils/public";
 import toggleOn from "../../assets/images/toggle-on.png";
 import toggleOff from "../../assets/images/toggle-off.png";
 
@@ -9,19 +10,19 @@ type ToggleProps = {
 };
 
 const Toggle = ({ id, on }: ToggleProps) => {
-  const [isOn, setIsOn] = useState(on);     // initialize from props
+  const storeIsOn = useSwitch(id);
+  const effectiveIsOn = storeIsOn ?? on;
   const [pending, setPending] = useState(false);
 
   const handleToggle = async () => {
     if (pending) return;
-    const next = !isOn;
+    //const next = !isOn;
+    const next = !effectiveIsOn;
     setPending(true);
 
     try {
-      // Fire the API: Set.Switch(Id:number, state:boolean)
+      Store.setSwitch(id, next);
       await Set.Switch(id, next);
-      // Update local UI state after the call succeeds
-      setIsOn(next);
     } catch (err) {
       console.error("Failed to toggle switch:", err);
       // Optional: show a toast/snackbar here
@@ -35,12 +36,12 @@ const Toggle = ({ id, on }: ToggleProps) => {
       <img
         id={String(id)}
         className="switch"
-        src={isOn ? toggleOn : toggleOff}
-        alt={isOn ? "Switch is on" : "Switch is off"}
+        src={effectiveIsOn ? toggleOn : toggleOff}
+        alt={effectiveIsOn ? "Switch is on" : "Switch is off"}
         onClick={handleToggle}
         role="button"
         tabIndex={0}
-        aria-pressed={isOn}
+        aria-pressed={effectiveIsOn}
         style={{ cursor: pending ? "not-allowed" : "pointer", opacity: pending ? 0.7 : 1 }}
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && handleToggle()}
       />

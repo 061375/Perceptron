@@ -32,8 +32,12 @@ In this case I decided to build this: [ChatGPT is made from ...]
 ## 📅 September 27, 2025
 ## ⬆️📅 October 9, 2025
 
-* ## 1.0.0.3
+* ## 1.0.0.4
 
+* ## 1.0.0.3.2
+*   🐱 hook toggle switches to lights
+* ## 1.0.0.3.1
+*   🐱 centralize communication between each component
 * ## 1.0.0.2.2
 *   🐱 better naming convention for GET and SET 
 * ## 1.0.0.2.1

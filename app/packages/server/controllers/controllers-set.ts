@@ -21,4 +21,23 @@ export const Set = {
 
     res.json({ id: Id, state });
   },
+  async Knob(req: Request, res: Response) {
+    const Id = Number(req.params.id);
+
+    if (isNaN(Id)) {
+      res.status(400).json({ error: "Invalid ID" });
+      return;
+    }
+
+    // state comes from request body (JSON), not params
+    const { value } = req.body;
+    if (typeof value !== "number") {
+      res.status(400).json({ error: "State must be a number" });
+      return;
+    }
+
+    await Data.Knob(Id, value);
+
+    res.json({ id: Id, value });
+  },
 };

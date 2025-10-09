@@ -1,8 +1,10 @@
+import { useSwitch } from "../../utils/public";
 type LightProps = {
-  on: boolean;
+  id: string;
 };
 
-const Light = ({ on }: LightProps) => {
+const Light = ({ id }: LightProps) => {
+  const on = useSwitch(id);
   const isOn = on ? "on" : "off";
 
   return (

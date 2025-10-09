@@ -1,18 +1,21 @@
 import { useEffect, useState } from "react";
 import Toggle from "./toggle";
 import { Get } from "../api/api-get";
+import { Store } from "../../utils/public";
 import { type SwitchItem } from "../../../../models/models-main";
-
-//type SwitchItem = { id: number; state: boolean };
 
 const Toggles = ({ perRow = 4 }: { perRow?: number }) => {
   const [switches, setSwitches] = useState<SwitchItem[]>([]);
 
   useEffect(() => {
-    // Fetch switches on mount
-    Get.Switches().then(setSwitches).catch((err) => {
-      console.error("Failed to load switches:", err);
-    });
+    Get.Switches()
+      .then((data) => {
+        setSwitches(data);
+        Store.hydrateSwitches(data.map(d => ({ id: d.id, state: d.state }))); // <-- NEW
+      })
+      .catch((err) => {
+        console.error("Failed to load switches:", err);
+      });
   }, []);
 
   // Split switches into rows of N (perRow)

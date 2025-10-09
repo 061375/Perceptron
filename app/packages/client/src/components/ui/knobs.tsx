@@ -1,37 +1,45 @@
+import { useEffect, useState } from "react";
 import Knob from "./knob";
-import { Get } from "../../utils/public";
+import { Get } from "../api/api-get";
+import { type KnobItem } from "../../../../models/models-main";
 
-// simple helper to chunk an array into groups of N
-function chunk<T>(arr: T[], size: number): T[][] {
-  const result: T[][] = [];
-  for (let i = 0; i < arr.length; i += size) {
-    result.push(arr.slice(i, i + size));
-  }
-  return result;
-}
 
-export default function Knobs() {
-  // generate however many ids you want (example: 16 for now)
-  const ids: number[] = Array.from({ length: 16 }, () => Get.KnobId());
-  console.log('ids',ids)
-
-  // group them in rows of 4 *for now* (change "4" to anything later)
-  const rows = chunk(ids, 4);
-
+export default function Knobs({ perRow = 4 }: { perRow?: number }) {
+  const [knobs, setKnobs] = useState<KnobItem[]>([]);
+    let biasKnobId = 0;
+    let biasKnobValue = 0;
+    useEffect(() => {
+      // Fetch switches on mount
+      Get.Knobs().then(setKnobs).catch((err) => {
+        console.error("Failed to load knobs:", err);
+      });
+    }, []);
+  
+    // Split switches into rows of N (perRow)
+    const rows: KnobItem[][] = [];
+    for (let i = 0; i < knobs.length; i += perRow) {
+      
+      if(knobs[i].isBias){
+        biasKnobId = knobs[i].id;
+        biasKnobValue = knobs[i].value;
+      }else{
+        rows.push(knobs.slice(i, i + perRow));
+      }
+    }
   return (
     <div className="flex">
       <div className="c1"></div>
       <div className="c1 knobs">
         {rows.map((row, rowIndex) => (
           <div className="flex" key={rowIndex}>
-            {row.map((id) => (
-              <Knob key={id} id={id.toString()} />
+            {row.map((tl) => (
+              <Knob key={tl.id} id={tl.id.toString()} value={tl.value} />
             ))}
           </div>
         ))}
         <div className="flex">
           <div className="c6"></div>
-          <Knob id={Get.KnobId().toString()} isBias />
+          <Knob id={biasKnobId.toString()} isBias value={biasKnobValue} />
           <div className="c6"></div>
         </div>
       </div>
