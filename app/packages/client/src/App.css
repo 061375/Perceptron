@@ -9,6 +9,12 @@ body, html {
     margin: 0;
     background-image: url('/src/assets/images/brown-wood-textured-background-with-design-space_53876-160425.jpg');
     background-size: cover;
+    -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none;   /* Safari */
+    -khtml-user-select: none;    /* Konqueror HTML */
+    -moz-user-select: none;      /* Old versions of Firefox */
+    -ms-user-select: none;       /* Internet Explorer/Edge */
+    user-select: none;           /* Standard syntax for modern browsers */
 }
 div {
     padding: 0;

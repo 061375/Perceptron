@@ -30,10 +30,14 @@ In this case I decided to build this: [ChatGPT is made from ...]
 # Versions
 
 ## 📅 September 27, 2025
-## ⬆️📅 September 27, 2025
+## ⬆️📅 October 9, 2025
 
-* ## 1.0.0.2
+* ## 1.0.0.3
 
+* ## 1.0.0.2.2
+*   🐱 better naming convention for GET and SET 
+* ## 1.0.0.2.1
+*   🐱 Tied the toggles to the database
 * ## 1.0.0.1.1
 *   🐱 Decided to build the whole contraction in CSS only as much as possible
 * ## 1.0.0.0.2

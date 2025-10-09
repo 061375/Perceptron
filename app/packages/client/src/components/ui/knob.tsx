@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 
 type KnobProps = {
-  id: number;
+  id: string;
   isBias?: boolean;
 };
 
@@ -52,6 +52,7 @@ const Knob = ({ id, isBias = false }: KnobProps) => {
             <div
               className={`knob-d ${s_isBias}`}
               id={`knob-handle${id}`}
+              data-id={id}
               onMouseDown={handleMouseDown}
               style={{
                 transform: `rotate(${angle}deg)`,

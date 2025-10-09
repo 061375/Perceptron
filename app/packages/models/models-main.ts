@@ -1,0 +1,1 @@
+export type SwitchItem = { id: number;  state: boolean };
