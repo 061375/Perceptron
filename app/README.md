@@ -30,10 +30,14 @@ In this case I decided to build this: [ChatGPT is made from ...]
 # Versions
 
 ## 📅 September 27, 2025
-## ⬆️📅 October 9, 2025
+## ⬆️📅 October 17, 2025
 
-* ## 1.0.0.4
+* ## 1.0.0.5
 
+* ## 1.0.0.4.1
+*   🐞 The Store was not storing the initial values for all the settings
+* ## 1.0.0.4.1
+*   🐞 I forgot to hook up the bias bool on the knob and it was adding a new knob each time
 * ## 1.0.0.3.2
 *   🐱 hook toggle switches to lights
 * ## 1.0.0.3.1

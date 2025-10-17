@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Knob from "./knob";
 import { Get } from "../api/api-get";
 import { type KnobItem } from "../../../../models/models-main";
+import { Perceptron } from "../../utils/perceptron";
 
 
 export default function Knobs({ perRow = 4 }: { perRow?: number }) {
@@ -22,6 +23,7 @@ export default function Knobs({ perRow = 4 }: { perRow?: number }) {
       if(knobs[i].isBias){
         biasKnobId = knobs[i].id;
         biasKnobValue = knobs[i].value;
+        Perceptron.SetBiasId(String(knobs[i].id));
       }else{
         rows.push(knobs.slice(i, i + perRow));
       }

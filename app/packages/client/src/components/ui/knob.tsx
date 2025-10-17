@@ -1,22 +1,51 @@
 import { useState, useRef, useEffect } from "react";
 import { Set } from "../api/api-set";
+import { Perceptron } from "../../utils/perceptron";
+import { Store } from "../../utils/public";
 
 type KnobProps = {
   id: string;
-  value:number,
+  /** DB value: normalized perceptron weight in [-1, 1] */
+  value: number;
   isBias?: boolean;
 };
 
+// --- Mapping helpers ---
+// [-1,1]  <->  [0,360) with 0° at the TOP (12 o'clock)
+const normToAngle = (norm: number) => {
+  const n = Math.max(-1, Math.min(1, norm));
+  return (((n + 1) * 180) - 90 + 360) % 360; // shift -90° so 0° is up
+};
+
+const angleToNorm = (angle: number) => {
+  const a = ((angle + 90) % 360 + 360) % 360; // undo the -90° shift
+  return a / 180 - 1;
+};
+
+
+// // If your DB uses [0,1] instead, use these two and remove the ones above:
+// const normToAngle = (norm: number) => ((Math.max(0, Math.min(1, norm))) * 360) % 360;
+// const angleToNorm = (angle: number) => (((angle % 360) + 360) % 360) / 360;
+
 const Knob = ({ id, value, isBias = false }: KnobProps) => {
-  const [angle, setAngle] = useState(() => (Number.isFinite(value) ? value : 0));
+  // 'angle' is purely for rendering: 0–360 (float is fine)
+  const [angle, setAngle] = useState<number>(() =>
+    Number.isFinite(value) ? normToAngle(value) : 0
+  );
+
+
   const [pending, setPending] = useState(false);
+
   const startX = useRef(0);
   const startAngle = useRef(0);
   const isDragging = useRef(false);
+
   const s_isBias = isBias ? "bias" : "";
 
+  // When the normalized value from props changes (e.g., DB push),
+  // update the angle for display.
   useEffect(() => {
-    if (Number.isFinite(value)) setAngle(value);
+    if (Number.isFinite(value)) setAngle(normToAngle(value));
   }, [value]);
 
   const handleMouseDown = (e: React.MouseEvent) => {
@@ -24,7 +53,6 @@ const Knob = ({ id, value, isBias = false }: KnobProps) => {
     startAngle.current = angle;
     isDragging.current = true;
 
-    // Listen on document so dragging still works even if cursor leaves knob
     document.addEventListener("mousemove", handleMouseMove);
     document.addEventListener("mouseup", handleMouseUp);
   };
@@ -33,13 +61,12 @@ const Knob = ({ id, value, isBias = false }: KnobProps) => {
     if (!isDragging.current) return;
 
     const deltaX = e.clientX - startX.current;
-    const sensitivity = 0.5; // 0.5° per pixel (fine-tune as needed)
-    const newAngle = startAngle.current + deltaX * sensitivity;
+    const sensitivity = 0.5; // deg per pixel; tweak for feel
+    const rawAngle = startAngle.current + deltaX * sensitivity;
 
-    // Normalize to 0–360 but keep it floating point
-    const normalizedAngle = ((newAngle % 360) + 360) % 360;
-
-    setAngle(normalizedAngle);
+    // keep it continuous, but store normalized into 0–360 for display
+    const newAngle = ((rawAngle % 360) + 360) % 360;
+    setAngle(newAngle);
   };
 
   const handleMouseUp = (e: MouseEvent) => {
@@ -49,36 +76,38 @@ const Knob = ({ id, value, isBias = false }: KnobProps) => {
 
     const deltaX = e.clientX - startX.current;
     const sensitivity = 0.5;
-    let newAngle = startAngle.current + deltaX * sensitivity;
+    const rawAngle = startAngle.current + deltaX * sensitivity;
+    const newAngle = ((rawAngle % 360) + 360) % 360;
 
-    // normalize to 0–360 float
-    newAngle = ((newAngle % 360) + 360) % 360;
-
-    // optionally convert to -1.0 .. 1.0 for perceptron input
-    const normalizedValue = (newAngle / 180) - 1;
-
-    handleKnob(normalizedValue);
+    // Convert the display angle to normalized value for the DB/API
+    const normalized = angleToNorm(newAngle);
+    handleKnob(normalized, newAngle);
   };
 
+  // Send normalized value to the backend; keep angle for UI
+  const handleKnob = async (normalizedValue: number, displayAngle: number) => {
+    if (pending) return;
 
-  const handleKnob = async (newAngle:number) => {
-      if (pending) return;
-      setPending(true);
-  
-      try {
-        // Fire the API: Set.Switch(Id:number, state:boolean)
-        await Set.Knob(id, newAngle);
-        // Update local UI state after the call succeeds
-        setAngle(newAngle);
-      } catch (err) {
-        console.error("Failed to toggle switch:", err);
-        // Optional: show a toast/snackbar here
-      } finally {
-        setPending(false);
-      }
+    setPending(true);
+
+    try {
+      // Ensure your API expects the normalized float here:
+      await Set.Knob(id, normalizedValue, isBias);
+      
+      Store.setKnob(id, normalizedValue, isBias);
+
+      // Reflect the final angle in the UI
+      setAngle(displayAngle);
+
+      Perceptron.Node(id);
+    
+    } catch (err) {
+      console.error("Failed to set knob value:", err);
+    } finally {
+      setPending(false);
+    }
   };
 
- 
   return (
     <div className="c1">
       <div className="knob-a">
@@ -100,14 +129,24 @@ const Knob = ({ id, value, isBias = false }: KnobProps) => {
               onMouseDown={handleMouseDown}
               style={{
                 transform: `rotate(${angle}deg)`,
-                cursor: "grab",
+                cursor: pending ? "not-allowed" : "grab",
+                pointerEvents: pending ? "none" : "auto",
               }}
+              aria-valuenow={angle}
+              aria-valuemin={0}
+              aria-valuemax={360}
+              role="slider"
             >
               <div className="knob-e"></div>
             </div>
           </div>
         </div>
       </div>
+      {/* Optional debug readouts:
+      <div className="mt-2 text-xs opacity-70">
+        angle: {angle.toFixed(2)}° &nbsp;|&nbsp; norm: {angleToNorm(angle).toFixed(4)}
+      </div>
+      */}
     </div>
   );
 };

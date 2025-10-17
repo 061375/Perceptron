@@ -1,5 +1,7 @@
 // utils/public.ts
 import { useSyncExternalStore } from "react";
+import type { KnobItem } from "../../../models/models-main";
+import { Perceptron } from "./perceptron";
 
 // --- NEW: centralized UI store for switches (and later: lights/meters/knobs) ---
 type Listener = () => void;
@@ -7,6 +9,7 @@ type Listener = () => void;
 class PerceptronStore {
   private listeners = new Set<Listener>();
   private switches = new Map<string, boolean>();
+  private knobs = new Map<string, KnobItem>();
 
   // subscribe/unsubscribe (required by useSyncExternalStore)
   subscribe = (fn: Listener) => {
@@ -34,6 +37,24 @@ class PerceptronStore {
     for (const it of items) this.switches.set(String(it.id), it.state);
     this.emit();
   }
+
+  // read
+  getKnob(id: string): KnobItem | undefined {
+    return this.knobs.get(id);
+  }
+
+  // write single
+  setKnob(id: string, value: number, isBias:boolean = false) {
+    this.knobs.set(id, {id:Number(id),value,isBias});
+    this.emit();
+  }
+
+  // bulk hydrate (from API)
+  hydrateKnobs(items: Array<{ id: number | string; value: number, isBias:boolean | false }>) {
+    for (const it of items) this.knobs.set(String(it.id), 
+      {id:Number(it.id),value:it.value,isBias:it.isBias});
+    this.emit();
+  }
 }
 
 export const Store = new PerceptronStore();
@@ -44,5 +65,19 @@ export function useSwitch(id: string): boolean {
     Store.subscribe,
     () => Store.getSwitch(id),
     () => Store.getSwitch(id) // server fallback (same)
+  );
+}
+export function useKnob(id: string): KnobItem | undefined {
+  return useSyncExternalStore(
+    Store.subscribe,
+    () => Store.getKnob(id),
+    () => Store.getKnob(id) // server fallback (same)
+  );
+}
+export function usePerceptron(): number {
+  return useSyncExternalStore(
+    Store.subscribe,
+    () => Perceptron.Get(),
+    () => Perceptron.Get()
   );
 }

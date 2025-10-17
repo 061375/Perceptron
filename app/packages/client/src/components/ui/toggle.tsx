@@ -3,6 +3,7 @@ import { Set } from "../api/api-set";
 import { Store, useSwitch } from "../../utils/public";
 import toggleOn from "../../assets/images/toggle-on.png";
 import toggleOff from "../../assets/images/toggle-off.png";
+import { Perceptron } from "../../utils/perceptron";
 
 type ToggleProps = {
   id: string;     // make this a number to match Set.Switch signature
@@ -22,6 +23,7 @@ const Toggle = ({ id, on }: ToggleProps) => {
 
     try {
       Store.setSwitch(id, next);
+      Perceptron.Node(id);
       await Set.Switch(id, next);
     } catch (err) {
       console.error("Failed to toggle switch:", err);

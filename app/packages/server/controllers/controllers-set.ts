@@ -30,14 +30,14 @@ export const Set = {
     }
 
     // state comes from request body (JSON), not params
-    const { value } = req.body;
+    const { value, isBias } = req.body;
     if (typeof value !== "number") {
       res.status(400).json({ error: "State must be a number" });
       return;
     }
 
-    await Data.Knob(Id, value);
+    await Data.Knob(Id, value, isBias);
 
-    res.json({ id: Id, value });
+    res.json({ id: Id, value, isBias });
   },
 };
