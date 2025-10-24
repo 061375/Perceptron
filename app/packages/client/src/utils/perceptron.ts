@@ -6,15 +6,16 @@ const nodes: Nodes = {};
 let result = 0;
 let bias_id = "";
 let bias_value = 0;        // <- cache bias value from API
-let first = true;
-
+// let first = true;
+// let bias = 0;
+let hydrated = false;
 export const Perceptron = {
   async Node(id: string) {
-    console.log("Perceptron", "Node", id);
+    //console.log("Perceptron", "Node", id);
 
-    if (first) {
-      await this.PopulateNodes();   // <- IMPORTANT: await hydration
-    }
+    // if (first) {
+    //   await this.PopulateNodes();   // <- IMPORTANT: await hydration
+    // }
 
     // live reads from Store are OK now, but fall back to cached bias
     const x = Store.getSwitch(id);
@@ -33,19 +34,21 @@ export const Perceptron = {
 
     // Sum over the hydrated set
     for (const value of Object.values(nodes)) {
-      result += value.w * value.w + value.x;
+      result += value.w * value.x;
     }
 
     // Add bias (prefer Store, fall back to cached API value)
     const bVal = b?.value ?? bias_value ?? 0;
     result += bVal;
 
-    console.log("result", result, bVal);
+    //console.log("result", result, bVal);
   },
 
   async PopulateNodes() {
+    if (hydrated) return;
+    hydrated = true;
     console.log("Perceptron", "PopulateNodes");
-    first = false;
+    //first = false;
 
     const list = await Get.Knobs(); // <- get fresh data once
 
@@ -56,6 +59,7 @@ export const Perceptron = {
       if (data.isBias) {
         bias_id = String(data.id);
         bias_value = data.value;    // <- cache bias from API
+        Store.setKnob(String(data.id), data.value);
         continue;
       }
 
@@ -76,7 +80,22 @@ export const Perceptron = {
   },
 
   Get() {
-    return result;
+    const gain = 0.2;
+    // after computing result
+    const activated = Math.tanh(result * gain);
+
+    // log both for debugging
+    //console.log("raw sum:", result, "activated:", activated);
+    const dump = {
+      result:result,
+      activated:activated,
+      bias:bias_value,
+      nodes:nodes
+    }
+    const json = JSON.stringify(dump);
+    console.log(json)
+    return activated;
+
   },
 
   SetBiasId(id: string) {

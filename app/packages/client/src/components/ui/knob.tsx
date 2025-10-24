@@ -112,10 +112,10 @@ const Knob = ({ id, value, isBias = false }: KnobProps) => {
     <div className="c1">
       <div className="knob-a">
         <div className="knob-number knob-n1">0</div>
-        <div className="knob-number knob-n2">10</div>
-        <div className="knob-number knob-n3">30</div>
-        <div className="knob-number knob-n4">-30</div>
-        <div className="knob-number knob-n5">-10</div>
+        <div className="knob-number knob-n2">-10</div>
+        <div className="knob-number knob-n3">-30</div>
+        <div className="knob-number knob-n4">30</div>
+        <div className="knob-number knob-n5">10</div>
         <div className="knob-marker knob-m1"></div>
         <div className="knob-marker knob-m2"></div>
         <div className="knob-marker knob-m3"></div>

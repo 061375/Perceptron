@@ -30,10 +30,20 @@ In this case I decided to build this: [ChatGPT is made from ...]
 # Versions
 
 ## 📅 September 27, 2025
-## ⬆️📅 October 17, 2025
+## ⬆️📅 October 24, 2025
 
-* ## 1.0.0.5
+* ## 1.0.0.6
 
+* ## 1.0.0.5.5
+*   🐱 added activation and gain to Perceptron.Get
+* ## 1.0.0.5.4
+*   🐞 fixed calculation in Perceptron.Node
+* ## 1.0.0.5.3
+*   🐱 added wrapAngle function to meter.tsx
+* ## 1.0.0.5.2
+*   🐱 Based on the new ... the knob +/- needed to be revered
+* ## 1.0.0.5.1
+*   🐱 Moved Perceptron.PopulateNodes() to App.tsx so the data would be populated as soon as app runs
 * ## 1.0.0.4.1
 *   🐞 The Store was not storing the initial values for all the settings
 * ## 1.0.0.4.1

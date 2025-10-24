@@ -3,7 +3,8 @@ import { usePerceptron } from "../../utils/public";
 const Meter = () => {
     let data = usePerceptron();
         data = data * 100;
-        data = data / 4 + 90
+        data = data / 4 + 90;
+        data = wrapAngle(data, 40, 145);
     const angle = data;
     return (
         <div id="meter-box">
@@ -38,5 +39,14 @@ const Meter = () => {
         </div>
     )
 }
-
+function wrapAngle(degrees:number, min:number, max:number) {
+  const range = max - min;
+  const offset = degrees - min;
+  
+  // Use the standard JS remainder operator, and handle negative results
+  // by adding the range. Add the minimum value back at the end.
+  const wrappedOffset = ((offset % range) + range) % range;
+  
+  return wrappedOffset + min;
+}
 export default Meter
