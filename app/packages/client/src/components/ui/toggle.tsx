@@ -22,9 +22,9 @@ const Toggle = ({ id, on }: ToggleProps) => {
     setPending(true);
 
     try {
+      await Set.Switch(id, next);
       Store.setSwitch(id, next);
       Perceptron.Node(id);
-      await Set.Switch(id, next);
     } catch (err) {
       console.error("Failed to toggle switch:", err);
       // Optional: show a toast/snackbar here

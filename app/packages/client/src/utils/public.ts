@@ -3,6 +3,7 @@ import { useSyncExternalStore } from "react";
 import type { KnobItem } from "../../../models/models-main";
 import { Perceptron } from "./perceptron";
 
+
 // --- NEW: centralized UI store for switches (and later: lights/meters/knobs) ---
 type Listener = () => void;
 
@@ -10,7 +11,7 @@ class PerceptronStore {
   private listeners = new Set<Listener>();
   private switches = new Map<string, boolean>();
   private knobs = new Map<string, KnobItem>();
-
+  private numNodes:number = 0;
   // subscribe/unsubscribe (required by useSyncExternalStore)
   subscribe = (fn: Listener) => {
     this.listeners.add(fn);
@@ -34,6 +35,7 @@ class PerceptronStore {
 
   // bulk hydrate (from API)
   hydrateSwitches(items: Array<{ id: number | string; state: boolean }>) {
+    this.numNodes = items.length;
     for (const it of items) this.switches.set(String(it.id), it.state);
     this.emit();
   }
@@ -54,6 +56,11 @@ class PerceptronStore {
     for (const it of items) this.knobs.set(String(it.id), 
       {id:Number(it.id),value:it.value,isBias:it.isBias});
     this.emit();
+  }
+
+  getNumNodes() : number
+  {
+    return this.numNodes;
   }
 }
 

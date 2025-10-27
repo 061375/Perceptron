@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="59.188217mm"
+   height="235.92162mm"
+   viewBox="0 0 59.188217 235.92162"
+   version="1.1"
+   id="svg1"
+   inkscape:export-filename="wire-1.svg"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(0.15295926,0.55905042)">
+    <path
+       style="mix-blend-mode:color-burn;fill:none;stroke:#7c655d;stroke-width:1.52935;stroke-dasharray:none;stroke-opacity:1"
+       d="M 0.6243652,1.3965602 C 21.779257,29.90152 17.890269,10.33851 21.779257,29.90152 25.668247,49.46455 11.008764,71.8751 11.008764,71.8751 c 0,0 -18.2205768,31.39506 -3.8183878,45.25484 14.4021898,13.8598 31.9883618,-2.4853 31.9883618,-2.4853 0,0 26.294638,-16.95905 17.172867,-56.60715 C 53.656797,46.32442 48.508849,34.66266 53.599337,21.93208"
+       id="path2"
+       sodipodi:nodetypes="cscscsc" />
+    <path
+       style="fill:none;stroke:#7c655d;stroke-width:1.765;stroke-dasharray:none;stroke-opacity:1"
+       d="M -0.02216,-0.19373682 Z"
+       id="path3" />
+    <path
+       style="fill:none;stroke:#7c655d;stroke-width:0.545019;stroke-dasharray:none;stroke-opacity:1"
+       d="m 0.07931283,235.10668 c 0.05922,0.047 0.0423,0.18802 0.0423,0.18802 l 0.0423,-0.16452 0.02538,-0.11751"
+       id="path5" />
+  </g>
+</svg>

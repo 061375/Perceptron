@@ -11,33 +11,30 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Represents a single Perceptron instance
 model Perceptron {
   id      Int     @id @default(autoincrement())
   layer   Int     @default(0)
-  weights Knob[]  @relation("PerceptronWeights")
-  bias    Knob?   @relation("PerceptronBias")
+
+  knob    Knob?
   input   Switch?
 }
 
-// Represents a weight or bias
 model Knob {
-  id           Int        @id @default(autoincrement())
-  value        Float      @default(0.0)
-  isBias       Boolean    @default(false)
+  id            Int          @id @default(autoincrement())
+  value         Float        @default(0.0)
+  isBias        Boolean      @default(false)
 
-  // Explicitly define the relations using the same names
-  perceptronWeightsId Int?
-  perceptronWeight    Perceptron? @relation("PerceptronWeights", fields: [perceptronWeightsId], references: [id])
-
-  perceptronBiasId Int? @unique // A perceptron has only one bias
-  perceptronBias   Perceptron? @relation("PerceptronBias", fields: [perceptronBiasId], references: [id])
+  perceptronId  Int?         @unique
+  perceptron    Perceptron?  @relation(fields: [perceptronId], references: [id])
+  isActive      Boolean      @default(true)
 }
 
-// Represents a boolean input signal
 model Switch {
-  id           Int         @id @default(autoincrement())
-  state        Boolean     @default(false)
-  perceptronId Int?        @unique // A single switch per perceptron
-  perceptron   Perceptron? @relation(fields: [perceptronId], references: [id])
+  id            Int          @id @default(autoincrement())
+  state         Boolean      @default(false)
+
+  perceptronId  Int?         @unique
+  perceptron    Perceptron?  @relation(fields: [perceptronId], references: [id])
+  isActive      Boolean      @default(true)
 }
+

@@ -1,11 +1,22 @@
 
 import { usePerceptron } from "../../utils/public";
 const Meter = () => {
-    let data = usePerceptron();
-        data = data * 100;
-        data = data / 4 + 90;
-        data = wrapAngle(data, 40, 145);
-    const angle = data;
+    // let data = usePerceptron();
+    //     data = data * 100;
+    //     data = data / 4 + 90;
+    //     data = wrapAngle(data, 40, 145);
+    //const angle = data;
+    const activated = usePerceptron(); // -1..1
+
+    // map [-1,1] -> [40,145]
+    const minDeg = 40;
+    const maxDeg = 145;
+
+    // normalize activated (-1..1) to (0..1)
+    const t = (activated + 1) / 2; // -1 ->0, 0 ->0.5, 1 ->1
+
+    // lerp to angle
+    const angle = minDeg + t * (maxDeg - minDeg);
     return (
         <div id="meter-box">
             <div id="meter-box-flare"></div>
@@ -39,14 +50,14 @@ const Meter = () => {
         </div>
     )
 }
-function wrapAngle(degrees:number, min:number, max:number) {
-  const range = max - min;
-  const offset = degrees - min;
+// function wrapAngle(degrees:number, min:number, max:number) {
+//   const range = max - min;
+//   const offset = degrees - min;
   
-  // Use the standard JS remainder operator, and handle negative results
-  // by adding the range. Add the minimum value back at the end.
-  const wrappedOffset = ((offset % range) + range) % range;
+//   // Use the standard JS remainder operator, and handle negative results
+//   // by adding the range. Add the minimum value back at the end.
+//   const wrappedOffset = ((offset % range) + range) % range;
   
-  return wrappedOffset + min;
-}
+//   return wrappedOffset + min;
+// }
 export default Meter

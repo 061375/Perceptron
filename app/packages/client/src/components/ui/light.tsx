@@ -1,4 +1,5 @@
 import { useSwitch } from "../../utils/public";
+//import wire from "../../assets/images/wire-1.svg";
 type LightProps = {
   id: string;
 };
